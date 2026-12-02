@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Marquee Lexicon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pb:#D2BE94;--mu:#B9A36C;--br:#A65042;--tn:#D3C3A5;--iv:#E9DDCA;--ink:#2E2220;--pb2:#BFA877;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pb);color:var(--iv);font:16px/1.55 "Libre Baskerville",Georgia,serif;padding-bottom:80px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .6 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--mu);gap:10px;flex-wrap:wrap}
+.brand{font:700 26px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:var(--iv)}
+.brand small{display:block;font:italic 500 13px "Cormorant Garamond",serif;color:var(--mu);letter-spacing:.12em}
+.hud{font-size:12px;color:var(--tn);display:flex;gap:10px;align-items:center}
+.hud b{color:var(--mu)}
+main{max-width:720px;margin:0 auto;padding:18px}
+h1{font:700 30px "Cormorant Garamond",serif;margin:.2em 0 .4em;letter-spacing:.03em}
+h2{font:700 38px "Cormorant Garamond",serif;margin:0;color:var(--ink)}
+h3{font:italic 700 17px "Cormorant Garamond",serif;color:var(--br);margin:16px 0 4px;text-transform:uppercase;letter-spacing:.1em}
+p{margin:.4em 0}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;background:transparent;color:var(--iv);border:1px solid var(--mu);padding:8px 14px;border-radius:2px;transition:.2s}
+button:hover{background:var(--pb2)}
+button.pri,button.on{background:var(--br);border-color:var(--br);color:var(--iv)}
+input,textarea{width:100%;background:var(--iv);color:var(--ink);border:1px solid var(--mu);padding:11px 12px;border-radius:2px;outline:none}
+input:focus,textarea:focus{border-color:var(--br)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chips a,.chips button{border:1px solid var(--mu);padding:4px 10px;font-size:13px;cursor:pointer;color:var(--tn)}
+.tk{position:relative;background:var(--iv);color:var(--ink);padding:22px 20px;margin:14px 0;border:1px solid var(--tn);outline:1px dashed var(--mu);outline-offset:-8px;box-shadow:0 6px 18px rgba(0,0,0,.28);animation:in .4s ease}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--pb);margin-top:-11px}
+.tk::before{left:-12px}.tk::after{right:-12px}
+.tk.sm{padding:14px 18px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tk button{color:var(--ink);border-color:var(--ink)}
+.tk button:hover{background:var(--tn)}
+.tk button.on,.tk button.pri{background:var(--br);color:var(--iv);border-color:var(--br)}
+.stamp{position:absolute;right:20px;top:18px;border:2px solid var(--br);color:var(--br);padding:2px 9px;font-weight:700;transform:rotate(4deg);letter-spacing:.1em}
+.pos{font-style:italic;color:#7a6558}
+.acc button span{display:block;font-size:12px;opacity:.8}
+.syl b{color:var(--br);text-decoration:underline}
+.syl i{font-size:12px;color:#7a6558}
+.syn{border-top:1px dotted var(--mu);padding:8px 0}
+.syn em{font-style:normal;background:var(--tn);padding:0 6px;font-size:12px;margin-right:6px}
+.small{font-size:13px;color:var(--tn)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pb);border-top:1px solid var(--mu);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{border:0;font:italic 700 15px "Cormorant Garamond",serif;padding:6px 8px;color:var(--tn);letter-spacing:.04em}
+nav button.on{background:transparent;color:var(--mu);border-bottom:2px solid var(--br)}
+.mic{width:96px;height:96px;border-radius:50%;font-size:34px;border:2px solid var(--mu);margin:10px auto;display:block}
+.mic.on{background:var(--br);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(166,80,66,.3)}}
+.opt{display:block;width:100%;margin:6px 0;text-align:left}
+.bar{height:6px;background:var(--pb2);margin:8px 0}.bar i{display:block;height:100%;background:var(--br)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--mu);color:var(--ink);padding:8px 14px;z-index:20;display:none}
+.ok{color:#4a6b3f;font-weight:700}.no{color:var(--br);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bg{position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='8'><rect width='96' height='8' fill='%23D2BE94'/><rect width='32' height='8' fill='%23DCCAA3'/><rect x='64' width='32' height='8' fill='%23C4AD80'/><rect x='31' width='2' height='8' fill='%23B9A36C' opacity='.12'/></svg>")}#bg::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='34'><rect width='16' height='34' fill='%236B3E36'/><rect x='4' y='10' width='8' height='14' rx='2' fill='%23E9DDCA' opacity='.9'/></svg>") left top/16px 34px repeat-y,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='34'><rect width='16' height='34' fill='%236B3E36'/><rect x='4' y='10' width='8' height='14' rx='2' fill='%23E9DDCA' opacity='.9'/></svg>") right top/16px 34px repeat-y;border-left:1px solid #6B3E3688;border-right:1px solid #6B3E3688}#bg::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#A65042}header,nav{background:#3A1E1C;box-shadow:0 2px 10px rgba(0,0,0,.25)}main{padding-left:26px;padding-right:26px}.g8{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lv{display:flex;align-items:center;gap:8px;font-size:12px}.lv i{display:block;height:10px;background:var(--br)}body{color:#3A1E1C}header,nav{background:#A65042;box-shadow:0 2px 10px rgba(58,30,28,.3)}header{border-bottom:1px solid #7E382E}nav{border-top:1px solid #7E382E}.brand small,.hud,.hud b{color:#E9DDCA}
+button{color:#3A1E1C;border-color:#6B3E36}button:hover{background:#BFA877}header button{color:#E9DDCA;border-color:#E9DDCA}header button:hover{background:#8A3F33}
+button.pri,button.on{background:#A65042;border-color:#A65042;color:#E9DDCA}nav button{color:#E9DDCA;opacity:.7}nav button.on{background:transparent;opacity:1;border:0;border-bottom:2px solid #E9DDCA}
+.chips a,.chips button{color:#3A1E1C;border-color:#6B3E36}.small{color:#5A3A33}input,textarea{border-color:#6B3E36}.tk{outline-color:#B9A36C}.bar{background:#BFA877}.mic{background:#E9DDCA}
+.btn{display:inline-block;padding:8px 14px;border:1px solid #6B3E36;color:#3A1E1C;text-decoration:none;font-size:15px}.btn:hover{background:#D3C3A5}
+nav button{padding:6px 3px;font-size:14px}</style></head><body>
+<div id="bg"></div><header><div class="brand">THE MARQUEE LEXICON<small>an archive of words · A1 – C2</small></div>
+<div class="hud"><span id="hud"></span><button id="accb" title="Accent"></button></div></header>
+<main id="v"></main><div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const D=[
+{w:"significant",u:"/sɪɡˈnɪfɪkənt/",a:"/sɪɡˈnɪfɪkənt/",s:"sig·nif·i·cant",k:1,p:"adjective",l:"B2",d:"Important or noticeable enough to have an effect.",e:"The study found a significant difference between the two groups.",f:["significance (n.)","significantly (adv.)","signify (v.)"],c:["significant impact","significant difference","significant contribution"],m:"Say “a significant number of people”, not “a significant amount of people”.",y:[["important","B1","Most general; carries no sense of measurable size.","neutral","This is an important decision."],["substantial","C1","Large in amount or size; often used with money and quantities.","formal","A substantial sum was donated."],["momentous","C2","Of great historical weight; used for events, rarely for numbers.","literary","It was a momentous occasion."]]},
+{w:"beautiful",u:"/ˈbjuːtɪfl/",a:"/ˈbjuːtəfəl/",s:"beau·ti·ful",k:0,p:"adjective",l:"A2",d:"Pleasing to the senses or the mind.",e:"She walked through a beautiful garden at dusk.",f:["beauty (n.)","beautify (v.)","beautifully (adv.)"],c:["beautiful view","beautifully written","beautiful weather"],m:"Avoid “beautiful” for food taste; say “delicious”.",y:[["pretty","B1","Light, charming; less intense than beautiful.","informal","What a pretty dress."],["stunning","B2","So beautiful it startles you.","neutral","The view was stunning."],["exquisite","C1","Delicately and finely beautiful, with craftsmanship.","formal","An exquisite porcelain cup."],["resplendent","C2","Dazzling, richly splendid in appearance.","literary","She was resplendent in silk."]]},
+{w:"ephemeral",u:"/ɪˈfemərəl/",a:"/ɪˈfɛmərəl/",s:"e·phem·er·al",k:1,p:"adjective",l:"C2",d:"Lasting for a very short time.",e:"Fame can be ephemeral in the age of viral content.",f:["ephemerality (n.)","ephemerally (adv.)"],c:["ephemeral pleasure","ephemeral beauty"],m:"Not the same as “temporary”; ephemeral suggests fleeting and delicate.",y:[["short-lived","B2","Plain description of brief duration.","neutral","A short-lived trend."],["fleeting","C1","Passing quickly, often with a wistful tone.","literary","A fleeting glimpse."],["transient","C1","Staying only briefly; common in science and law.","formal","Transient workers."]]},
+{w:"ubiquitous",u:"/juːˈbɪkwɪtəs/",a:"/juːˈbɪkwətəs/",s:"u·biq·ui·tous",k:1,p:"adjective",l:"C1",d:"Present or found everywhere.",e:"Smartphones have become ubiquitous in modern life.",f:["ubiquity (n.)","ubiquitously (adv.)"],c:["ubiquitous presence","virtually ubiquitous"],m:"Don’t use it for something merely common; it means practically everywhere.",y:[["widespread","B2","Found over a large area or among many people.","neutral","Widespread support."],["omnipresent","C2","Present everywhere at once; often abstract or grand.","formal","An omnipresent fear."]]},
+{w:"meticulous",u:"/məˈtɪkjʊləs/",a:"/məˈtɪkjələs/",s:"me·tic·u·lous",k:1,p:"adjective",l:"C1",d:"Showing great attention to detail; very careful and precise.",e:"He kept meticulous records of every experiment.",f:["meticulousness (n.)","meticulously (adv.)"],c:["meticulous attention","meticulous planning"],m:"Often positive; “fussy” is the critical alternative.",y:[["careful","A2","General and mild.","neutral","Be careful."],["thorough","B2","Complete, leaving nothing out.","neutral","A thorough search."],["punctilious","C2","Strict about correct behaviour and rules.","formal","A punctilious host."]]},
+{w:"detrimental",u:"/ˌdetrɪˈmentl/",a:"/ˌdɛtrəˈmɛntl/",s:"det·ri·men·tal",k:2,p:"adjective",l:"C1",d:"Causing harm or damage.",e:"Lack of sleep is detrimental to your health.",f:["detriment (n.)"],c:["detrimental effect","detrimental to health"],m:"Use with “to”: detrimental to, not “for”.",y:[["bad","A1","Everyday and vague.","informal","Sugar is bad for you."],["harmful","B2","Directly causing damage.","neutral","Harmful chemicals."],["adverse","C1","Unfavourable, used for effects and conditions.","formal","Adverse weather."]]},
+{w:"resilient",u:"/rɪˈzɪliənt/",a:"/rɪˈzɪljənt/",s:"re·sil·ient",k:1,p:"adjective",l:"C1",d:"Able to recover quickly after difficulty.",e:"Children are often more resilient than adults expect.",f:["resilience (n.)","resiliently (adv.)"],c:["resilient economy","remarkably resilient"],m:"Resilient is about recovering, not about never being hurt.",y:[["tough","B1","Strong and able to endure hardship.","informal","She’s a tough competitor."],["hardy","C1","Physically robust, even in harsh conditions.","neutral","Hardy plants."]]},
+{w:"ambiguous",u:"/æmˈbɪɡjuəs/",a:"/æmˈbɪɡjuəs/",s:"am·big·u·ous",k:1,p:"adjective",l:"C1",d:"Open to more than one interpretation; unclear.",e:"The ending of the film is deliberately ambiguous.",f:["ambiguity (n.)","ambiguously (adv.)"],c:["ambiguous wording","morally ambiguous"],m:"Not the same as “vague”: ambiguous has two or more clear readings.",y:[["unclear","B1","Not easy to understand.","neutral","The rules are unclear."],["equivocal","C2","Deliberately open to two readings, often to avoid commitment.","formal","An equivocal reply."]]},
+{w:"eloquent",u:"/ˈeləkwənt/",a:"/ˈɛləkwənt/",s:"el·o·quent",k:0,p:"adjective",l:"C1",d:"Fluent and persuasive in speech or writing.",e:"She gave an eloquent speech about justice.",f:["eloquence (n.)","eloquently (adv.)"],c:["eloquent speaker","eloquent silence"],m:"Pronounced with stress on the first syllable.",y:[["articulate","B2","Able to express ideas clearly.","neutral","An articulate student."],["silver-tongued","C2","Charmingly persuasive, sometimes slyly so.","literary","A silver-tongued salesman."]]},
+{w:"benevolent",u:"/bəˈnevələnt/",a:"/bəˈnɛvələnt/",s:"be·nev·o·lent",k:1,p:"adjective",l:"C2",d:"Kind, generous and well-meaning.",e:"The benevolent patron funded the village library.",f:["benevolence (n.)","benevolently (adv.)"],c:["benevolent society","benevolent smile"],m:"Opposite: malevolent.",y:[["kind","A2","Everyday word for gentle goodness.","neutral","A kind neighbour."],["magnanimous","C2","Generous towards a rival or someone weaker.","formal","A magnanimous victor."]]}
+];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={lib:{},score:0,streak:0,best:0,played:0,right:0,acc:"UK",goal:5,ai:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("ml1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ml1",JSON.stringify(S))}catch(e){}};
+let AI=null;try{window.claude&&claude.use("sample").then(x=>{AI=x}).catch(()=>{})}catch(e){}
+const all=()=>D.concat(Object.values(S.ai));
+const find=w=>all().find(e=>e.w.toLowerCase()==String(w).toLowerCase().trim());
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)};
+function say(t,acc=S.acc,slow=0){if(!window.speechSynthesis)return toast("Speech is not supported in this browser");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),L=acc=="UK"?"en-GB":"en-US";u.lang=L;const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-")==L);if(v)u.voice=v;u.rate=slow?.5:.9;speechSynthesis.speak(u)}
+function lev(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+const near=t=>{let b=null,m=9;all().forEach(e=>{const x=lev(e.w,t.toLowerCase().trim());if(x<m){m=x;b=e}});return m<=Math.max(2,Math.floor(t.length/3))?b:null};
+const lvl=()=>1+Math.floor(S.score/100);
+function hud(){$("#hud").innerHTML=`Lv <b>${lvl()}</b> · Score <b>${S.score}</b> · Streak <b>${S.streak}</b>`;$("#accb").textContent="Accent: "+S.acc}
+$("#accb").onclick=()=>{S.acc=S.acc=="UK"?"US":"UK";save();hud();toast(S.acc=="UK"?"British English":"American English")};
+function fp(w){const q=encodeURIComponent(w),W=esc(w);return `<div class="fp"><p class="small">Hear “${W}” spoken in real film and TV clips.</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.playphrase.me/#/search?q=${q}">▶ Movie clips</a><a class="btn" target="_blank" rel="noopener" href="https://youglish.com/pronounce/${q}/english">▶ YouGlish</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}+movie+scene">▶ YouTube</a><button data-a="film" data-w="${W}">🎬 Scene guide (AI)</button></div><div class="fo"></div></div>`}
+const card=e=>{const sv=S.lib[e.w],W=esc(e.w);return `<article class="tk"><div class="stamp">${esc(e.l)}</div><h2>${W}</h2><p class="pos">${esc(e.p)}</p>
+<div class="row acc">${["UK","US"].map(a=>`<button data-a="say" data-w="${W}" data-v="${a}" class="${S.acc==a?"on":""}">▶ ${a}<span>${esc(a=="UK"?e.u:e.a)}</span></button>`).join("")}<button data-a="slow" data-w="${W}">Slow<span>${S.acc}</span></button><button data-a="sayit" data-w="${W}">🎤 Say it<span>score</span></button></div><p class="small si" style="color:#7a6558"></p>
+${e.ext?"":`<p class="syl">${String(e.s).split("·").map((x,i)=>i==e.k?`<b>${esc(x)}</b>`:esc(x)).join(" · ")} <i>stress on syllable ${+e.k+1}</i></p>`}
+<p class="small" style="color:#7a6558">Compare — UK ${esc(e.u)} · US ${esc(e.a)}</p>
+<h3>Meaning</h3><p>${esc(e.d)}</p>${e.e?`<p><i>“${esc(e.e)}”</i> <button data-a="sent" data-w="${W}">▶</button></p>`:""}
+${e.ext?"":`<h3>Word family</h3><p>${(e.f||[]).map(esc).join(" · ")}</p><h3>Collocations</h3><p>${(e.c||[]).map(esc).join(" · ")}</p><h3>Common mistake</h3><p>${esc(e.m)}</p>`}
+${(e.y||[]).length?"<h3>Synonyms</h3>":""}${(e.y||[]).map(y=>`<div class="syn"><em>${esc(y[1])}</em><b>${esc(y[0])}</b> <span class="pos">(${esc(y[3])})</span><br>${esc(y[2])}<br><i>“${esc(y[4])}”</i></div>`).join("")}
+<h3>Film scenes</h3>${fp(e.w)}<div class="row" style="margin-top:12px"><button data-a="save" data-w="${W}" class="${sv?"on":"pri"}">${sv?"✓ Saved to library":"Save to library"}</button></div></article>`};
+const v=h=>{$("#v").innerHTML=h;window.scrollTo(0,0)};
+let cur="search";
+const V={};
+V.search=()=>v(`<h1>Search the archive</h1><div class="row"><input id="q" placeholder="Type any English word…" autocomplete="off" aria-label="Search"><button class="pri" data-a="go">Search</button></div><div class="chips"><button data-a="rand">Random word</button>${all().map(e=>`<a data-a="open" data-w="${esc(e.w)}">${esc(e.w)}</a>`).join("")}</div><div id="out"></div>`);
+async function dict(q){const r=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(q.toLowerCase().trim()));if(!r.ok)throw 0;const x=(await r.json())[0],m=x.meanings||[],m0=m[0]||{},ds=m.flatMap(a=>a.definitions||[]),ipa=((x.phonetics||[]).find(p=>p.text)||{}).text||"",syn=[...new Set(m.flatMap(a=>[...(a.synonyms||[]),...(a.definitions||[]).flatMap(d=>d.synonyms||[])]))].slice(0,4),ex=ds.find(d=>d.example);
+return{w:x.word.toLowerCase(),u:ipa,a:ipa,s:x.word,k:0,p:m0.partOfSpeech||"",l:"DICT",d:(ds[0]||{}).definition||"",e:ex?ex.example:"",f:[],c:[],m:"",y:syn.map(z=>[z,"—","Related word from dictionary data.","—","—"]),ext:1}}
+async function gen(q,box){box.innerHTML=`<p class="small">Looking it up…</p>`;
+if(AI){try{const j=await AI.json(`Return ONLY JSON describing the English word (or best intended word) "${q}" with keys: w, u (UK IPA), a (US IPA), s (syllables joined by ·), k (0-based index of stressed syllable), p (part of speech), l (CEFR), d (definition), e (example sentence), f (array of word-family forms), c (array of collocations), m (common mistake), y (array of 3 arrays [synonym, CEFR, meaning and difference, register, example sentence]).`);if(!j||!j.w||!j.s)throw 0;S.ai[j.w]=j;save();box.innerHTML=card(j);return}catch(e){}}
+try{const j=await dict(q);S.ai[j.w]=j;save();box.innerHTML=card(j);return}catch(e){}
+const W=encodeURIComponent(q.trim());box.innerHTML=`<article class="tk sm"><b>“${esc(q)}”</b><p class="small">Not in the built-in archive, and the online dictionary could not be reached. Open the full definition here:</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${W}">Cambridge</a><a class="btn" target="_blank" rel="noopener" href="https://www.merriam-webster.com/dictionary/${W}">Merriam-Webster</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=define+${W}">Google</a></div></article>`}
+function lookup(q,box){q=q.trim();if(!q)return;const e=find(q)||near(q);if(e&&e.w==q.toLowerCase())box.innerHTML=card(e);else gen(q,box)}
+const A={
+go(){lookup($("#q").value,$("#out"))},
+open(w){const e=find(w);if(cur!="search")nav("search");$("#out").innerHTML=card(e);$("#out").scrollIntoView({behavior:"smooth"})},
+rand(){A.open(sh(all())[0].w)},
+say(_,b){say(b.dataset.w,b.dataset.v)},slow(_,b){say(b.dataset.w,S.acc,1)},sent(_,b){say(find(b.dataset.w).e)},
+save(_,b){const w=b.dataset.w;if(S.lib[w])delete S.lib[w];else S.lib[w]={box:0,due:Date.now(),note:"",hard:0,done:0};save();b.closest("article").outerHTML=card(find(w))},
+play(t){startGame(t)},ans(x){answer(x)},nxt(){next()},
+rev(){review()},show(){$("#rv").hidden=false;$("#sh").hidden=true},
+know(x){const w=B.q.shift(),r=S.lib[w],ds=[1,2,6,14,30,60];if(x=="1"){r.box=Math.min(r.box+1,5);r.due=Date.now()+ds[r.box]*864e5;S.score+=5}else{r.box=0;r.due=Date.now()+6e5}save();hud();B.q.length?revCard():V.library()},
+hard(_,b){const r=S.lib[b.dataset.w];r.hard=!r.hard;save();V.library()},done(_,b){const r=S.lib[b.dataset.w];r.done=!r.done;save();V.library()},
+note(_,b){const r=S.lib[b.dataset.w],n=prompt("Personal note",r.note||"");if(n!==null){r.note=n;save();V.library()}},
+goal(x){S.goal=+x;save();V.daily()},
+mic(){listen()},typed(){heard($("#vt").value)},
+ask(x){tutor(x)},askb(){tutor($("#tq").value)},
+buildw(_,b){gen(b.dataset.w,$("#vo"))}
+};
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+document.addEventListener("keydown",ev=>{if(ev.key=="Enter"&&ev.target.id=="q")A.go()});
+A.film=(_,b)=>{const w=b.dataset.w,o=b.closest(".fp").querySelector(".fo");if(!AI){o.innerHTML=`<p class="small">The AI scene guide needs Claude access. The clip buttons above work for everyone.</p>`;return}o.innerHTML=`<p class="small">Searching my film memory…</p>`;
+AI(`Name up to 2 real, well-known films in which the English word "${w}" (or a form of it) is spoken or is central to a scene. Include only films you are confident about; if unsure, say you are not sure. For each give: title (year), who says or embodies it, a 1–2 sentence description of the scene in your own words, and the word’s meaning in that context. Never quote more than 6 words of dialogue. Plain text, under 150 words.`,{onText:({text})=>{o.innerHTML=`<div class="syn" style="white-space:pre-wrap">${esc(text)}</div><p class="small">AI-generated from memory — confirm with the clip search.</p>`}}).catch(()=>{o.innerHTML=`<p class="no">Scene guide unavailable right now.</p>`})};
+V.cinema=()=>v(`<h1>🎬 Cinema</h1><p class="small">Type any word and watch film scenes where it is spoken. Try “embody”.</p><div class="row"><input id="cq" placeholder="e.g. embody" autocomplete="off" aria-label="Word"><button class="pri" data-a="cgo">Find scenes</button></div><div class="chips">${["embody","resilient","ephemeral","eloquent","destiny","ambition"].map(w=>`<a data-a="cgo" data-v="${w}">${w}</a>`).join("")}</div><div id="co"></div>`);
+A.cgo=x=>{const i=$("#cq"),w=(x||i.value).trim();if(!w)return;i.value=w;const e=find(w);$("#co").innerHTML=`<article class="tk"><h2 style="font-size:32px">${esc(w)}</h2>${e?`<p>${esc(e.d)}</p>`:""}${fp(w)}</article>`;if(AI)$("#co").querySelector("[data-a=film]").click()};
+document.addEventListener("keydown",ev=>{if(ev.key=="Enter"&&ev.target.id=="cq")A.cgo()});
+/* VOICE */
+V.voice=()=>v(`<h1>Voice archivist</h1><p class="small">Say an English word, even one you cannot spell. Speech recognition is done by your browser; the match and pronunciation notes are built from what it heard.</p><button class="mic" id="mic" data-a="mic" aria-label="Record">🎙</button><p id="vs" class="small" style="text-align:center">Tap and speak</p>
+<div class="row"><input id="vt" placeholder="…or type how the word sounds"><button data-a="typed">Identify</button></div><div id="vo"></div>`);
+let DI=null,cap=null,live=0,rec=null;
+try{window.claude&&claude.use("dictation").then(x=>{DI=x;if(!x)return;x.onFinal(({text})=>{const f=cap;cap=null;x.stop().catch(()=>{});f&&f(text)});x.onState(({state})=>{live=state=="listening";const m=$("#mic");m&&m.classList.toggle("on",live)})}).catch(()=>{})}catch(e){}
+function capture(cb,st){
+if(live&&DI){DI.stop().catch(()=>{});return}
+cap=cb;
+if(DI){st("Listening… speak now");DI.start().catch(e=>{cap=null;st(e&&e.code=="not_granted"?"Microphone permission was denied. Type the word below instead.":"Could not start the microphone. Type the word below instead.")});return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){st("Voice input is not available in this browser or window. Type how the word sounds below.");return}
+if(rec){rec.stop();return}
+rec=new SR();rec.lang=S.acc=="UK"?"en-GB":"en-US";rec.maxAlternatives=3;st("Listening… speak now");const m=$("#mic");m&&m.classList.add("on");
+rec.onresult=e=>{const a=[...e.results[0]].map(r=>r.transcript);cb(a[0],a)};
+rec.onerror=e=>st("Microphone blocked ("+e.error+"). Type the word below instead.");
+rec.onend=()=>{rec=null;const m=$("#mic");m&&m.classList.remove("on")};
+try{rec.start()}catch(x){rec=null;st("Could not start the microphone.")}}
+function listen(){capture(heard,m=>{const s=$("#vs");s&&(s.textContent=m)})}
+A.sayit=(_,b)=>{const e=find(b.dataset.w),o=b.closest("article").querySelector(".si");capture(t=>{const x=t.trim().toLowerCase().replace(/[^a-z' -]/g,""),sc=Math.max(0,Math.round(100*(1-lev(x,e.w)/e.w.length)));o.textContent="Heard “"+t+"” — match "+sc+"%. "+(sc>=90?"Excellent! +15":"Stress syllable "+(+e.k+1)+": "+String(e.s).split("·")[e.k]+".");if(sc>=90){S.score+=15;save();hud()}},m=>{o.textContent=m})};
+A.askp=()=>tutor("Upgrade this sentence to C1/C2 vocabulary and explain each change: "+$("#tq").value);
+A.mc=i=>{i=+i;const c=g.c[i];if(c.ok||g.sel===i)return;if(g.sel===null){g.sel=i;return drawMem()}const p=g.c[g.sel];g.mv++;if(p.e==c.e&&p.k!=c.k){p.ok=c.ok=1;g.done++;S.score+=20;S.streak++;save();hud()}else{S.streak=0;toast("Not a pair")}g.sel=null;drawMem();if(g.done==5)toast("All matched in "+g.mv+" moves!")};
+function memory(){const E=sh(all()).slice(0,5);g={t:"mem",c:sh(E.flatMap(e=>[{e,k:"w",t:e.w},{e,k:"d",t:e.d.length>48?e.d.slice(0,46)+"…":e.d}])),sel:null,done:0,mv:0};drawMem()}
+function drawMem(){v(`<h1>Memory match</h1><p class="small">Moves ${g.mv} · Matched ${g.done}/5</p><div class="g8">${g.c.map((x,i)=>`<button class="${x.ok?"on":g.sel===i?"pri":""}" data-a="mc" data-v="${i}" style="min-height:66px;font-size:${x.k=="w"?"18px":"13px"}">${esc(x.t)}</button>`).join("")}</div><button data-a="play" data-v="mem" style="margin-top:12px">New board</button>`)}
+function stats(ws){const L=["A1","A2","B1","B2","C1","C2"],n=L.map(l=>ws.filter(w=>find(w).l==l).length),m=Math.max(1,...n);return `<article class="tk sm"><b>Progress by CEFR level</b>${L.map((l,i)=>`<div class="lv"><span style="width:24px">${l}</span><i style="width:${n[i]/m*60}%;min-width:2px"></i>${n[i]}</div>`).join("")}<p class="small" style="color:#7a6558">Accuracy ${S.played?Math.round(100*S.right/S.played):0}% · Best streak ${S.best} · Learned ${ws.filter(w=>S.lib[w].done).length}</p></article>`}
+function heard(t,alts=[t]){t=t.trim();if(!t)return;$("#vs").textContent="Heard: “"+t+"”";const box=$("#vo"),e=alts.map(a=>find(a)).find(Boolean)||near(t.split(" ")[0]);
+if(e){const ok=alts.some(a=>a.toLowerCase()==e.w);box.innerHTML=`<p>${ok?`<span class="ok">Clear match.</span> Spelling: <b>${esc(e.w)}</b>`:`Closest word: <b>${esc(e.w)}</b> — you said “${esc(t)}”. Practise the stress on syllable ${+e.k+1}.`}</p>`+card(e);say(e.w)}
+else if(AI){box.innerHTML=`<p class="small">Identifying…</p>`;AI(`A learner said this English word aloud; a speech recogniser heard “${t}”. Identify the most likely intended word, give its correct spelling, IPA (UK and US), definition, two synonyms, one example sentence and one concrete tip for pronouncing it, noting any likely mispronunciation. Under 130 words, plain text.`,{onText:({text})=>{box.innerHTML=`<article class="tk sm" style="white-space:pre-wrap">${esc(text)}</article>`}}).catch(()=>{box.innerHTML=`<p class="no">AI is unavailable right now.</p>`})}
+else box.innerHTML=`<p class="small">No close match in the built-in archive.</p>`}
+/* GAMES */
+let g=null;
+V.play=()=>v(`<h1>Screening room</h1><p class="small">Level ${lvl()} · Best streak ${S.best} · Accuracy ${S.played?Math.round(100*S.right/S.played):0}%</p>${[["def","Definition Detective","Guess the word from its definition"],["fill","Fill in the Blank","Complete the sentence"],["syn","Synonym Challenge","Pick the true synonym"],["lis","Listening Challenge","Identify the word by ear"],["spe","Spelling Challenge","Listen and spell"],["wf","Word Formation","Noun, verb or adverb form"],["ctx","Context Master","Choose the right register"],["mem","Memory Match","Match words with meanings"]].map(x=>`<article class="tk sm"><b>${x[1]}</b><br><span class="pos">${x[2]}</span><br><button class="pri" data-a="play" data-v="${x[0]}" style="margin-top:8px">Begin</button></article>`).join("")}`);
+function startGame(t){if(t=="mem")return memory();g={t,i:0,n:8,ok:0};next()}
+function mk(t){const e=sh(all())[0],o=sh(all().filter(x=>x!=e)).slice(0,3).map(x=>x.w),opts=sh([e.w,...o]);
+if(t=="def")return{p:`Which word means: “${e.d}”`,o:opts,a:e.w,e};
+if(t=="fill")return{p:"Complete: "+e.e.replace(new RegExp(e.w,"i"),"_____"),o:opts,a:e.w,e};
+if(t=="syn"){const y=e.y[0];return{p:`Which word is a ${y[1]}-level synonym of “${y[0]}”?`,o:opts,a:e.w,e,alt:1}}
+if(t=="wf"){const T={n:"noun",v:"verb",adv:"adverb"},fs=[];all().forEach(x=>(x.f||[]).forEach(f=>{const m=f.match(/^(.+) \((n|v|adv)\.\)$/);if(m)fs.push({w:m[1],t:m[2],e:x})}));const c=sh(fs)[0],ds=sh(fs.filter(x=>x.e!=c.e&&x.t!=c.t)).slice(0,3).map(x=>x.w);return{p:"Choose the "+T[c.t]+" form of “"+c.e.w+"”",o:sh([c.w,...ds]),a:c.w,e:c.e}}
+if(t=="ctx"){let z,r;for(let i=0;i<30&&!r;i++){z=sh(all().filter(x=>x.y.length>1))[0];const rs=z.y.map(y=>y[3]),u=rs.filter(a=>rs.filter(b=>b==a).length==1);if(u.length)r=sh(u)[0]}if(!r)return mk("def");const y=z.y.find(y=>y[3]==r);return{p:"Which word suits a "+r+" context?",o:sh(z.y.map(y=>y[0])),a:y[0],e:z,x:z.y.map(y=>y[0]+" = "+y[3]).join(", ")+". "}}
+return{p:t=="lis"?"Listen, then choose the word you heard.":"Listen and type the word.",o:t=="lis"?opts:null,a:e.w,e,au:1}}
+function next(){if(g.i>=g.n){const r=Math.round(100*g.ok/g.n);v(`<h1>Credits roll</h1><article class="tk"><h2>${g.ok} / ${g.n}</h2><p>${r}% correct · Level ${lvl()} · Score ${S.score}</p><button class="pri" data-a="play" data-v="${g.t}">Play again</button> <button data-a="rev">Review library</button></article>`);return}
+let q=mk(g.t);if(g.t=="syn"){const e=q.e,y=e.y[0];q={p:`“${y[0]}” — which word below shares its meaning (at a higher register)?`,o:q.o,a:e.w,e}}
+g.q=q;g.i++;v(`<div class="bar"><i style="width:${100*g.i/g.n}%"></i></div><p class="small">Question ${g.i} of ${g.n} · Streak ${S.streak}</p><article class="tk"><p>${esc(q.p)}</p>${q.au?`<button data-a="say" data-w="${esc(q.a)}" data-v="${S.acc}">▶ Play</button> <button data-a="slow" data-w="${esc(q.a)}">Slow</button>`:""}${q.o?q.o.map(o=>`<button class="opt" data-a="ans" data-v="${esc(o)}">${esc(o)}</button>`).join(""):`<input id="sp" placeholder="Type the spelling" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:10px 0"><button class="pri" data-a="ans" data-v="">Check</button>`}<div id="fb"></div></article>`);
+if(q.au)setTimeout(()=>say(q.a),300)}
+function answer(x){const q=g.q;if(!q||q.done)return;if(!q.o)x=$("#sp").value;q.done=1;const ok=x.trim().toLowerCase()==q.a;S.played++;if(ok){S.right++;g.ok++;S.streak++;S.best=Math.max(S.best,S.streak);S.score+=10+Math.min(S.streak,10)}else S.streak=0;save();hud();
+$("#fb").innerHTML=`<p class="${ok?"ok":"no"}">${ok?"Correct!":"Not quite."}</p><p>${ok?"":`Answer: <b>${esc(q.a)}</b>. `}${esc(q.x||"")}<i>${esc(q.e.w)}</i> — ${esc(q.e.d)} ${q.e.m?"Note: "+esc(q.e.m):""}</p><button class="pri" data-a="nxt">Next →</button>`}
+/* LIBRARY */
+let B={q:[]};
+V.library=()=>{const ws=Object.keys(S.lib),due=ws.filter(w=>S.lib[w].due<=Date.now());v(`<h1>Personal library</h1>${stats(ws)}<p class="small">${ws.length} saved · ${due.length} due for review (spaced repetition: 1, 2, 6, 14, 30, 60 days)</p>${due.length?`<button class="pri" data-a="rev">Review ${due.length} due</button>`:""}${ws.map(w=>{const r=S.lib[w],e=find(w);return `<article class="tk sm"><b>${esc(w)}</b> <span class="pos">${esc(e.l)} · box ${r.box+1} · due ${r.due<=Date.now()?"now":new Date(r.due).toLocaleDateString()}</span>${r.note?`<br><i>${esc(r.note)}</i>`:""}<div class="row" style="margin-top:6px"><button data-a="open" data-w="${esc(w)}">Open</button><button data-a="hard" data-w="${esc(w)}" class="${r.hard?"on":""}">⚑ Difficult</button><button data-a="done" data-w="${esc(w)}" class="${r.done?"on":""}">✓ Learned</button><button data-a="note" data-w="${esc(w)}">Note</button></div></article>`}).join("")||`<p class="small">Nothing saved yet. Save words from the search or daily pages.</p>`}`)};
+function review(){B.q=Object.keys(S.lib).filter(w=>S.lib[w].due<=Date.now());B.q.length?revCard():V.library()}
+function revCard(){const e=find(B.q[0]);v(`<p class="small">${B.q.length} left</p><article class="tk"><h2>${esc(e.w)}</h2><p class="pos">${esc(e.u)}</p><button data-a="say" data-w="${esc(e.w)}" data-v="${S.acc}">▶</button><div id="sh"><button class="pri" data-a="show" style="margin-top:12px">Reveal meaning</button></div><div id="rv" hidden><p>${esc(e.d)}</p><p><i>“${esc(e.e)}”</i></p><button data-a="know" data-v="0">Again</button> <button class="pri" data-a="know" data-v="1">Got it</button></div></article>`)}
+/* DAILY */
+V.daily=()=>{const L=all().sort((a,b)=>a.l.localeCompare(b.l)),d=Math.floor(Date.now()/864e5),n=S.goal,st=(d*n)%L.length,pick=[...Array(Math.min(n,L.length))].map((_,i)=>L[(st+i)%L.length]);
+v(`<h1>Today’s programme</h1><p class="small">${new Date().toDateString()} · daily goal: ${[3,5,8].map(x=>`<button data-a="goal" data-v="${x}" class="${S.goal==x?"on":""}" style="padding:2px 8px">${x}</button>`).join(" ")} words</p>${pick.map(e=>`<article class="tk sm"><div class="stamp" style="font-size:12px">${esc(e.l)}</div><b style="font:700 24px 'Cormorant Garamond',serif">${esc(e.w)}</b> <span class="pos">${esc(e.p)}</span><br>${esc(e.d)}<br><i>“${esc(e.e)}”</i><div class="row" style="margin-top:8px"><button data-a="say" data-w="${esc(e.w)}" data-v="UK">▶ UK</button><button data-a="say" data-w="${esc(e.w)}" data-v="US">▶ US</button><button data-a="open" data-w="${esc(e.w)}">Full entry</button><button data-a="save" data-w="${esc(e.w)}" class="${S.lib[e.w]?"on":""}">${S.lib[e.w]?"✓":"Save"}</button></div></article>`).join("")}<button class="pri" data-a="play" data-v="def">Take the mini quiz</button>`)};
+/* TUTOR */
+V.tutor=()=>v(`<h1>The tutor’s booth</h1><p class="small">Ask about a word, compare near-synonyms, or paste a sentence to check how natural it sounds.</p><textarea id="tq" rows="3" placeholder="e.g. I think this situation is very bad."></textarea><div class="row" style="margin:8px 0"><button class="pri" data-a="askb">Ask</button><button data-a="ask" data-v="Compare ‘ephemeral’, ‘fleeting’ and ‘transient’.">Compare words</button><button data-a="askp">Upgrade my sentence</button><button data-a="ask" data-v="Write 3 vivid C1 example sentences about cinema and film using ‘ephemeral’, ‘meticulous’ and ‘eloquent’.">Film examples</button><button data-a="ask" data-v="Give me 3 personalised exercises on formal adjectives, with answers.">Exercises</button></div><div id="to"></div>`);
+function tutor(q){q=(q||"").trim();if(!q)return;const o=$("#to");if(!AI){o.innerHTML=`<p class="small">The AI tutor needs Claude access. Open this page while signed in to Claude to use it; everything else works without it.</p>`;return}
+o.innerHTML=`<p class="small">Thinking…</p>`;AI([{role:"user",content:`You are a precise, elegant English vocabulary tutor for a CEFR A1–C2 learner. If the learner gives a sentence, assess naturalness, correct vocabulary mistakes and suggest 2–3 more sophisticated alternatives with the subtle difference in meaning and register. Otherwise answer the request. Be concise (under 200 words), plain text.\n\nLearner: ${q}`}],{cache:false,onText:({text})=>{o.innerHTML=`<article class="tk sm" style="white-space:pre-wrap">${esc(text)}</article>`}}).catch(()=>{o.innerHTML=`<p class="no">The tutor is unavailable right now.</p>`})}
+/* NAV */
+const T=[["search","Search"],["cinema","Cinema"],["voice","Voice"],["play","Play"],["library","Library"],["daily","Daily"],["tutor","Tutor"]];
+function nav(k){cur=k;$("#nav").innerHTML=T.map(t=>`<button class="${t[0]==k?"on":""}" data-n="${t[0]}">${t[1]}</button>`).join("");V[k]()}
+$("#nav").onclick=e=>{const b=e.target.closest("[data-n]");if(b)nav(b.dataset.n)};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+hud();nav("search");
+</script></body></html>
